@@ -3,10 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\CategoryController;
-
-Route::get('/', function () {
-    return redirect()->route('categories.index');
-});
+use App\Http\Controllers\StockMovementController;
 
 Auth::routes();
 
@@ -23,4 +20,6 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('categories', CategoryController::class)->except(['show']);
 
     Route::resource('suppliers', \App\Http\Controllers\SupplierController::class)->except(['show']);
+
+    Route::resource('movements', StockMovementController::class)->only(['index', 'create', 'store']);
 });
