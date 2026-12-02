@@ -17,23 +17,23 @@ class ItemRequest extends FormRequest
         $itemId = $this->route('item')?->id;
 
         $rules = [
-            'name'          => ['required', 'string', 'max:100'],
-            'jan_code'      => [
-                'nullable',
+            'item_code'     => [
+                'required',
                 'string',
-                'max:20',
-                'regex:/^[0-9]+$/',
-                Rule::unique('items', 'jan_code')->ignore($itemId),
+                'max:50',
+                Rule::unique('items', 'item_code')->ignore($itemId),
             ],
+            'name'          => ['required', 'string', 'max:100'],
             'category_id'   => ['required', 'exists:categories,id'],
             'supplier_id'   => ['required', 'exists:suppliers,id'],
-            'unit_price'    => ['required', 'integer', 'min:0'],
+            'unit'          => ['required', 'string', 'max:20'],
+            'price'         => ['required', 'integer', 'min:0'],
             'reorder_point' => ['required', 'integer', 'min:0'],
             'description'   => ['nullable', 'string', 'max:1000'],
         ];
 
         if ($this->isMethod('post')) {
-            $rules['stock_quantity'] = ['required', 'integer', 'min:0'];
+            $rules['stock'] = ['required', 'integer', 'min:0'];
         }
 
         return $rules;
@@ -42,25 +42,27 @@ class ItemRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'item_code.required'      => '商品コードは必須です。',
+            'item_code.max'           => '商品コードは50文字以内で入力してください。',
+            'item_code.unique'        => 'この商品コードはすでに登録されています。',
             'name.required'           => '商品名は必須です。',
             'name.max'                => '商品名は100文字以内で入力してください。',
-            'jan_code.max'            => 'JANコードは20文字以内で入力してください。',
-            'jan_code.regex'          => 'JANコードは半角数字のみで入力してください。',
-            'jan_code.unique'         => 'このJANコードはすでに登録されています。',
             'category_id.required'    => 'カテゴリを選択してください。',
             'category_id.exists'      => '選択されたカテゴリが正しくありません。',
             'supplier_id.required'    => '仕入先を選択してください。',
             'supplier_id.exists'      => '選択された仕入先が正しくありません。',
-            'stock_quantity.required' => '初期在庫数は必須です。',
-            'stock_quantity.integer'  => '初期在庫数は整数で入力してください。',
-            'stock_quantity.min'      => '初期在庫数は0以上で入力してください。',
-            'unit_price.required'     => '単価は必須です。',
-            'unit_price.integer'      => '単価は整数で入力してください。',
-            'unit_price.min'          => '単価は0以上で入力してください。',
+            'unit.required'           => '単位は必須です。',
+            'unit.max'                => '単位は20文字以内で入力してください。',
+            'stock.required'          => '初期在庫数は必須です。',
+            'stock.integer'           => '初期在庫数は整数で入力してください。',
+            'stock.min'               => '初期在庫数は0以上で入力してください。',
+            'price.required'          => '単価は必須です。',
+            'price.integer'           => '単価は整数で入力してください。',
+            'price.min'               => '単価は0以上で入力してください。',
             'reorder_point.required'  => '発注点は必須です。',
             'reorder_point.integer'   => '発注点は整数で入力してください。',
             'reorder_point.min'       => '発注点は0以上で入力してください。',
-            'description.max'         => '商品説明は1000文字以内で入力してください。',
+            'description.max'         => '備考は1000文字以内で入力してください。',
         ];
     }
 }

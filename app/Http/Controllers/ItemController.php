@@ -83,8 +83,14 @@ class ItemController extends Controller
             ->with('success', '商品情報を更新しました。');
     }
 
-    public function destroy(Item $item)
+  public function destroy(Item $item)
     {
+        if ($item->stockMovements()->exists()) {
+            return redirect()
+                ->route('items.show', $item)
+                ->with('error', '入出庫履歴が存在する商品は削除できません。');
+        }
+
         $item->delete();
 
         return redirect()

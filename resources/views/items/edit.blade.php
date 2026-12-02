@@ -11,18 +11,19 @@
                 <form action="{{ route('items.update', $item) }}" method="POST">
                     @csrf
                     @method('PUT')
+
                     <div class="mb-3">
-                        <label for="name" class="form-label">商品名 <span class="text-danger">*</span></label>
-                        <input type="text" name="name" id="name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name', $item->name) }}">
-                        @error('name')
+                        <label for="item_code" class="form-label">商品コード <span class="text-danger">*</span></label>
+                        <input type="text" name="item_code" id="item_code" class="form-control @error('item_code') is-invalid @enderror" value="{{ old('item_code', $item->item_code) }}">
+                        @error('item_code')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
 
                     <div class="mb-3">
-                        <label for="jan_code" class="form-label">JANコード</label>
-                        <input type="text" name="jan_code" id="jan_code" class="form-control @error('jan_code') is-invalid @enderror" value="{{ old('jan_code', $item->jan_code) }}">
-                        @error('jan_code')
+                        <label for="name" class="form-label">商品名 <span class="text-danger">*</span></label>
+                        <input type="text" name="name" id="name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name', $item->name) }}">
+                        @error('name')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
@@ -58,21 +59,29 @@
                     </div>
 
                     <div class="row">
-                        <div class="col-md-4 mb-3">
-                            <label for="unit_price" class="form-label">単価（円） <span class="text-danger">*</span></label>
-                            <input type="number" name="unit_price" id="unit_price" class="form-control @error('unit_price') is-invalid @enderror" value="{{ old('unit_price', $item->unit_price) }}" min="0">
-                            @error('unit_price')
+                        <div class="col-md-3 mb-3">
+                            <label for="unit" class="form-label">単位 <span class="text-danger">*</span></label>
+                            <input type="text" name="unit" id="unit" class="form-control @error('unit') is-invalid @enderror" value="{{ old('unit', $item->unit) }}">
+                            @error('unit')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
 
-                        <div class="col-md-4 mb-3">
-                            <label class="form-label">現在庫数（変更不可）</label>
-                            <input type="text" class="form-control bg-light" value="{{ $item->stock_quantity }}" disabled>
-                            <div class="form-text">在庫数は入出庫登録から変更します。</div>
+                        <div class="col-md-3 mb-3">
+                            <label for="price" class="form-label">単価（円） <span class="text-danger">*</span></label>
+                            <input type="number" name="price" id="price" class="form-control @error('price') is-invalid @enderror" value="{{ old('price', $item->price) }}" min="0">
+                            @error('price')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
 
-                        <div class="col-md-4 mb-3">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">現在庫数（変更不可）</label>
+                            <input type="text" class="form-control bg-light" value="{{ $item->stock }}" disabled>
+                            <div class="form-text">入出庫登録から変更します。</div>
+                        </div>
+
+                        <div class="col-md-3 mb-3">
                             <label for="reorder_point" class="form-label">発注点 <span class="text-danger">*</span></label>
                             <input type="number" name="reorder_point" id="reorder_point" class="form-control @error('reorder_point') is-invalid @enderror" value="{{ old('reorder_point', $item->reorder_point) }}" min="0">
                             @error('reorder_point')
@@ -82,7 +91,7 @@
                     </div>
 
                     <div class="mb-3">
-                        <label for="description" class="form-label">商品説明</label>
+                        <label for="description" class="form-label">備考</label>
                         <textarea name="description" id="description" rows="3" class="form-control @error('description') is-invalid @enderror">{{ old('description', $item->description) }}</textarea>
                         @error('description')
                             <div class="invalid-feedback">{{ $message }}</div>
