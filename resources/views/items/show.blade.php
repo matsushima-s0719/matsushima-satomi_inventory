@@ -27,8 +27,8 @@
                     <td class="fw-bold">{{ $item->name }}</td>
                 </tr>
                 <tr>
-                    <th class="table-light">JANコード</th>
-                    <td>{{ $item->jan_code ?? '-' }}</td>
+                    <th class="table-light">商品コード</th>
+                    <td>{{ $item->item_code ?? '-' }}</td>
                 </tr>
                 <tr>
                     <th class="table-light">カテゴリ</th>
@@ -40,13 +40,16 @@
                 </tr>
                 <tr>
                     <th class="table-light">単価</th>
-                    <td>{{ number_format($item->unit_price) }}円</td>
+                    <td>{{ number_format($item->price) }}円</td>
                 </tr>
                 <tr>
                     <th class="table-light">現在庫数</th>
                     <td>
-                        <span class="fs-5 fw-bold">{{ number_format($item->stock_quantity) }}</span>
-                        @if ($item->stock_quantity <= $item->reorder_point)
+                        <span class="fs-5 fw-bold">{{ number_format($item->stock) }}</span>
+                        @if ($item->unit)
+                            <span class="ms-1">{{ $item->unit }}</span>
+                        @endif
+                        @if ($item->stock <= $item->reorder_point)
                             <span class="badge bg-danger ms-2">発注点以下（要発注）</span>
                         @endif
                     </td>
@@ -56,7 +59,7 @@
                     <td>{{ number_format($item->reorder_point) }}</td>
                 </tr>
                 <tr>
-                    <th class="table-light">商品説明</th>
+                    <th class="table-light">備考</th>
                     <td>{!! nl2br(e($item->description ?? '-')) !!}</td>
                 </tr>
             </tbody>
@@ -67,8 +70,7 @@
 {{-- 直近の入出庫履歴 --}}
 <div class="d-flex justify-content-between align-items-center mb-2">
     <h3 class="h5 mb-0">直近の入出庫履歴</h3>
-    {{-- 次のステップで入出庫登録画面へ繋ぎます --}}
-    <a href="#" class="btn btn-sm btn-success">+ 入出庫を登録</a>
+<a href="{{ route('movements.create', ['item_id' => $item->id]) }}" class="btn btn-sm btn-success">+ 入出庫を登録</a>
 </div>
 
 <div class="card shadow-sm">

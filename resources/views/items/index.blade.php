@@ -11,7 +11,7 @@
     <div class="card-body">
         <form action="{{ route('items.index') }}" method="GET" class="row g-2 align-items-end">
             <div class="col-md-3">
-                <label for="keyword" class="form-label small mb-1">商品名 / JANコード</label>
+                <label for="keyword" class="form-label small mb-1">商品名 / 商品コード</label>
                 <input type="text" name="keyword" id="keyword" class="form-control form-control-sm" value="{{ request('keyword') }}" placeholder="キーワード入力">
             </div>
             <div class="col-md-3">
@@ -59,7 +59,7 @@
                 <tr>
                     <th>ID</th>
                     <th>商品名</th>
-                    <th>JANコード</th>
+                    <th>商品コード</th>
                     <th>カテゴリ</th>
                     <th>仕入先</th>
                     <th class="text-end">単価</th>
@@ -72,7 +72,7 @@
             <tbody>
                 @forelse ($items as $item)
                     @php
-                        $isLowStock = $item->stock_quantity <= $item->reorder_point;
+                        $isLowStock = $item->stock <= $item->reorder_point;
                     @endphp
                     <tr class="{{ $isLowStock ? 'table-warning' : '' }}">
                         <td>{{ $item->id }}</td>
@@ -81,11 +81,11 @@
                                 {{ $item->name }}
                             </a>
                         </td>
-                        <td>{{ $item->jan_code ?? '-' }}</td>
+                        <td>{{ $item->item_code ?? '-' }}</td>
                         <td>{{ $item->category->name ?? '-' }}</td>
                         <td>{{ $item->supplier->name ?? '-' }}</td>
-                        <td class="text-end">{{ number_format($item->unit_price) }}円</td>
-                        <td class="text-end fw-bold">{{ number_format($item->stock_quantity) }}</td>
+                        <td class="text-end">{{ number_format($item->price) }}円</td>
+                        <td class="text-end fw-bold">{{ number_format($item->stock) }}</td>
                         <td class="text-end">{{ number_format($item->reorder_point) }}</td>
                         <td>
                             @if ($isLowStock)
