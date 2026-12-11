@@ -6,7 +6,6 @@
     <a href="{{ route('movements.create') }}" class="btn btn-primary">+ 入庫・出庫を登録</a>
 </div>
 
-{{-- 検索・絞り込みフォーム --}}
 <div class="card shadow-sm mb-3">
     <div class="card-body">
         <form action="{{ route('movements.index') }}" method="GET" class="row g-2 align-items-end">
@@ -37,7 +36,6 @@
     </div>
 </div>
 
-{{-- 入出庫履歴テーブル --}}
 <div class="card shadow-sm">
     <div class="card-body p-0">
         <div class="table-responsive">

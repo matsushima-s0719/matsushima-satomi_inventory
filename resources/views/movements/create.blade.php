@@ -11,7 +11,6 @@
         <form action="{{ route('movements.store') }}" method="POST">
             @csrf
 
-            {{-- 対象商品 --}}
             <div class="mb-3">
                 <label for="item_id" class="form-label">対象商品 <span class="text-danger">*</span></label>
                 <select name="item_id" id="item_id" class="form-select @error('item_id') is-invalid @enderror" required>
@@ -28,7 +27,6 @@
                 @enderror
             </div>
 
-            {{-- 種別（入庫 / 出庫） --}}
             <div class="mb-3">
                 <label class="form-label d-block">種別 <span class="text-danger">*</span></label>
                 @php
@@ -55,7 +53,6 @@
                 @enderror
             </div>
 
-            {{-- 数量 --}}
             <div class="mb-3">
                 <label for="quantity" class="form-label">数量 <span class="text-danger">*</span></label>
                 <input type="number" name="quantity" id="quantity" min="1"
@@ -66,7 +63,6 @@
                 @enderror
             </div>
 
-            {{-- 備考 --}}
             <div class="mb-4">
                 <label for="note" class="form-label">備考</label>
                 <input type="text" name="note" id="note" maxlength="255"

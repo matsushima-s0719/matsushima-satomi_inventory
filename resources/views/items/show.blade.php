@@ -67,7 +67,6 @@
     </div>
 </div>
 
-{{-- 直近の入出庫履歴 --}}
 <div class="d-flex justify-content-between align-items-center mb-2">
     <h3 class="h5 mb-0">直近の入出庫履歴</h3>
 <a href="{{ route('movements.create', ['item_id' => $item->id]) }}" class="btn btn-sm btn-success">+ 入出庫を登録</a>

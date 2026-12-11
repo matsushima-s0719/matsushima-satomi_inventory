@@ -11,7 +11,7 @@
 - フロントエンド: Bootstrap 5 / Blade
 
 ## 環境構築・起動手順
-0. MAMP（またはXAMPP）で Apache と MySQL を起動し、phpMyAdmin でデータベースを作成する
+0. MAMP（またはXAMPP）で Apache と MySQL を起動し、phpMyAdmin でデータベース（例: `inventory_app`）を作成する
 
 1. リポジトリをクローンする
 ```bash
@@ -42,8 +42,12 @@ php artisan serve
 ```
 
 ## ログイン情報（テスト用アカウント）
-- メールアドレス: admin@example.com
-- パスワード: password
+- アカウント1（山田 太郎）
+ - メールアドレス: yamada@example.com
+ - パスワード: password
+- アカウント2（佐藤 花子）
+ - メールアドレス: sato@example.com
+ - パスワード: password
 
 ## 実装した機能一覧
 - ユーザー認証機能（ログイン・新規登録・ログアウト）

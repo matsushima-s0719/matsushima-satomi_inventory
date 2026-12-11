@@ -6,7 +6,6 @@
     <a href="{{ route('items.create') }}" class="btn btn-primary">+ 新規登録</a>
 </div>
 
-{{-- 検索・絞り込みフォーム --}}
 <div class="card shadow-sm mb-3">
     <div class="card-body">
         <form action="{{ route('items.index') }}" method="GET" class="row g-2 align-items-end">
@@ -50,7 +49,6 @@
     </div>
 </div>
 
-{{-- 商品一覧テーブル --}}
 <div class="card shadow-sm">
     <div class="card-body p-0">
         <div class="table-responsive">
