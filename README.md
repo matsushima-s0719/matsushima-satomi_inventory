@@ -22,6 +22,8 @@ cd matsushima-satomi_inventory
 2. 依存パッケージをインストールする
 ```bash
 composer install
+npm install
+npm run build
 ```
 
 3. 環境設定ファイル（.env）を作成し、アプリケーションキーを生成する
@@ -30,6 +32,16 @@ cp .env.example .env
 php artisan key:generate
 ```
 ※ .env ファイルの DB_DATABASE、DB_USERNAME、DB_PASSWORD（必要に応じて DB_PORT）をMAMP/XAMPPの環境に合わせて設定してください。
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=inventory_app
+DB_USERNAME=root
+DB_PASSWORD=root
+DB_COLLATION=utf8mb4_unicode_ci
+```
 
 4. マイグレーションと初期データを投入する
 ```bash
