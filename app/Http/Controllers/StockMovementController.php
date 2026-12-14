@@ -38,11 +38,17 @@ class StockMovementController extends Controller
         return view('movements.create', compact('items', 'selectedItemId', 'selectedType'));
     }
 
-    public function store(StockMovementRequest $request)
+   public function store(StockMovementRequest $request)
     {
         $validated = $request->validated();
 
-        DB::transaction(function () use ($validated) {
+        $beforeStock = 0;
+        $afterStock = 0;
+
+        DB::transaction(function () use ($validated, &$beforeStock, &$afterStock) {
+            $item = Item::lockForUpdate()->findOrFail($validated['item_id']);
+            $beforeStock = $item->stock;
+
             StockMovement::create([
                 'item_id'  => $validated['item_id'],
                 'user_id'  => Auth::id(),
@@ -51,19 +57,18 @@ class StockMovementController extends Controller
                 'note'     => $validated['note'] ?? null,
             ]);
 
-            $item = Item::lockForUpdate()->findOrFail($validated['item_id']);
-
             if ($validated['type'] === 'in') {
                 $item->increment('stock', $validated['quantity']);
             } else {
                 $item->decrement('stock', $validated['quantity']);
             }
+
+            $afterStock = $item->fresh()->stock;
         });
 
         $label = $validated['type'] === 'in' ? '入庫' : '出庫';
 
         return redirect()
-            ->route('movements.index')
-            ->with('success', "{$label}を登録し、在庫数を更新しました。");
-    }
-}
+            ->route('items.show', $validated['item_id'])
+            ->with('success', "{$label}を登録しました（在庫：{$beforeStock}個 → {$afterStock}個）");
+    }}
