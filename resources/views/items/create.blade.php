@@ -77,7 +77,7 @@
                         </div>
 
                         <div class="col-md-3 mb-3">
-                            <label for="stock" class="form-label">在庫数 <span class="text-danger">*</span></label>
+                            <label for="stock" class="form-label">初期在庫数 <span class="text-danger">*</span></label>
                             <input type="number" name="stock" id="stock" class="form-control @error('stock') is-invalid @enderror" value="{{ old('stock', 0) }}" min="0">
                             @error('stock')
                                 <div class="invalid-feedback">{{ $message }}</div>

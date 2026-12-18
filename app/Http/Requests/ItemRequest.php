@@ -17,23 +17,24 @@ class ItemRequest extends FormRequest
         $itemId = $this->route('item')?->id;
 
         $rules = [
-            'item_code'     => [
+            'name'          => ['required', 'string', 'max:100'],
+            'category_id'   => ['required', 'exists:categories,id'],
+            'supplier_id'   => ['required', 'exists:suppliers,id'],
+            'unit'          => ['required', 'string', 'max:20'],
+            'price'         => ['required', 'integer', 'min:0', 'max:1000000'],
+            'reorder_point' => ['required', 'integer', 'min:0', 'max:9999'],
+            'description'   => ['nullable', 'string', 'max:1000'],
+        ];
+
+        // 新規登録時のみ、商品コードと初期在庫数をチェックする
+        if ($this->isMethod('post')) {
+            $rules['item_code'] = [
                 'required',
                 'string',
                 'max:50',
                 'regex:/^ITM-\d{4}$/',
                 Rule::unique('items', 'item_code')->ignore($itemId),
-            ],
-            'name'          => ['required', 'string', 'max:100'],
-            'category_id'   => ['required', 'exists:categories,id'],
-            'supplier_id'   => ['required', 'exists:suppliers,id'],
-            'unit'          => ['required', 'string', 'max:20'],
-            'price'         => ['required', 'integer', 'min:0'],
-            'reorder_point' => ['required', 'integer', 'min:0'],
-            'description'   => ['nullable', 'string', 'max:1000'],
-        ];
-
-        if ($this->isMethod('post')) {
+            ];
             $rules['stock'] = ['required', 'integer', 'min:0'];
         }
 
@@ -61,9 +62,11 @@ class ItemRequest extends FormRequest
             'price.required'          => '単価は必須です。',
             'price.integer'           => '単価は整数で入力してください。',
             'price.min'               => '単価は0以上で入力してください。',
+            'price.max'               => '単価は1,000,000円以下で入力してください。',
             'reorder_point.required'  => '発注点は必須です。',
             'reorder_point.integer'   => '発注点は整数で入力してください。',
             'reorder_point.min'       => '発注点は0以上で入力してください。',
+            'reorder_point.max'       => '発注点は9,999以下で入力してください。', // ← ここを1行追加
             'description.max'         => '備考は1000文字以内で入力してください。',
         ];
     }

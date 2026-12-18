@@ -16,7 +16,7 @@
                         <label class="form-label">商品コード（変更不可）</label>
                         <input type="text" class="form-control bg-light" value="{{ $item->item_code }}" disabled>
                         <div class="form-text">商品コードは変更できません。</div>
-　　　　　　　　　　　</div>
+                    </div>
                     <div class="mb-3">
                         <label for="name" class="form-label">商品名 <span class="text-danger">*</span></label>
                         <input type="text" name="name" id="name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name', $item->name) }}">
