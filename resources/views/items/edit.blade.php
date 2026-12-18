@@ -13,13 +13,10 @@
                     @method('PUT')
 
                     <div class="mb-3">
-                        <label for="item_code" class="form-label">商品コード <span class="text-danger">*</span></label>
-                        <input type="text" name="item_code" id="item_code" class="form-control @error('item_code') is-invalid @enderror" value="{{ old('item_code', $item->item_code) }}">
-                        @error('item_code')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-
+                        <label class="form-label">商品コード（変更不可）</label>
+                        <input type="text" class="form-control bg-light" value="{{ $item->item_code }}" disabled>
+                        <div class="form-text">商品コードは変更できません。</div>
+　　　　　　　　　　　</div>
                     <div class="mb-3">
                         <label for="name" class="form-label">商品名 <span class="text-danger">*</span></label>
                         <input type="text" name="name" id="name" class="form-control @error('name') is-invalid @enderror" value="{{ old('name', $item->name) }}">
