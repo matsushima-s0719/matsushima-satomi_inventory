@@ -21,6 +21,7 @@ class ItemRequest extends FormRequest
                 'required',
                 'string',
                 'max:50',
+                'regex:/^ITM-\d{4}$/',
                 Rule::unique('items', 'item_code')->ignore($itemId),
             ],
             'name'          => ['required', 'string', 'max:100'],
@@ -44,6 +45,7 @@ class ItemRequest extends FormRequest
         return [
             'item_code.required'      => '商品コードは必須です。',
             'item_code.max'           => '商品コードは50文字以内で入力してください。',
+            'item_code.regex'         => '商品コードは「ITM-」＋数字4桁（例：ITM-0001）の形式で入力してください。',
             'item_code.unique'        => 'この商品コードはすでに登録されています。',
             'name.required'           => '商品名は必須です。',
             'name.max'                => '商品名は100文字以内で入力してください。',
