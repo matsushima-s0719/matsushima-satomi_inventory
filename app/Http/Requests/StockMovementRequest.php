@@ -18,7 +18,7 @@ class StockMovementRequest extends FormRequest
         return [
             'item_id'  => ['required', 'exists:items,id'],
             'type'     => ['required', 'in:in,out'],
-            'quantity' => ['required', 'integer', 'min:1'],
+            'quantity' => ['required', 'integer', 'min:1', 'max:9999'],
             'note'     => ['nullable', 'string', 'max:255'],
         ];
     }
@@ -42,6 +42,15 @@ class StockMovementRequest extends FormRequest
                 }
             }
         });
+    }
+
+   public function messages(): array
+    {
+        return [
+            'quantity.min'     => '数量は1以上で入力してください。',
+            'quantity.max'     => '数量は9,999以下で入力してください。',
+            'quantity.integer' => '数量は整数で入力してください。',
+        ];
     }
 
     public function attributes(): array
